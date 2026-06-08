@@ -6,6 +6,7 @@ import {
   Check,
   Copy,
   Download,
+  Eraser,
   ExternalLink,
   FileText,
   RotateCcw,
@@ -442,14 +443,25 @@ function QuestionView({
   index,
   total,
   onAnswer,
+  onClear,
 }: {
   question: Question;
   answer: unknown;
   index: number;
   total: number;
   onAnswer: (value: unknown) => void;
+  onClear: () => void;
 }) {
   const letter = (value: number) => String.fromCharCode(65 + value);
+  const answered = isAnswered(question, answer as Answers[number]);
+  const footer = (
+    <div className="question-meta-row">
+      <button type="button" className="clear-answer-button" onClick={onClear} disabled={!answered}>
+        <Eraser size={15} /> 清空本题
+      </button>
+      <span className="question-position">{index + 1} / {total}</span>
+    </div>
+  );
 
   if (question.type === "text") {
     return (
@@ -461,6 +473,7 @@ function QuestionView({
           onChange={(event) => onAnswer(event.target.value)}
           placeholder="写下第一反应，不需要像交论文。"
         />
+        {footer}
       </article>
     );
   }
@@ -486,7 +499,8 @@ function QuestionView({
                   else next.add(optionIndex);
                   onAnswer(Array.from(next).sort((a, b) => a - b));
                 } else {
-                  onAnswer(optionIndex);
+                  if (selected) onClear();
+                  else onAnswer(optionIndex);
                 }
               }}
             >
@@ -496,7 +510,7 @@ function QuestionView({
           );
         })}
       </div>
-      <span className="question-position">{index + 1} / {total}</span>
+      {footer}
     </article>
   );
 }
@@ -766,6 +780,14 @@ export function App() {
     invalidateOutputs();
   }
 
+  function clearAnswer(question: Question) {
+    const next = { ...answers };
+    delete next[question.id];
+    setAnswers(next);
+    saveAnswers(next);
+    invalidateOutputs();
+  }
+
   function saveNextSettings(next: AiSettings) {
     setSettings(next);
     saveSettings(next);
@@ -922,6 +944,7 @@ export function App() {
                     index={currentIndex}
                     total={visibleQuestions.length}
                     onAnswer={(value) => updateAnswer(currentQuestion, value)}
+                    onClear={() => clearAnswer(currentQuestion)}
                   />
                   <div className="question-controls">
                     <button

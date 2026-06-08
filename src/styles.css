@@ -697,6 +697,7 @@ input[type="range"] {
   position: relative;
   min-height: 430px;
   padding: clamp(18px, 3vw, 30px);
+  padding-bottom: 76px;
 }
 
 .question-panel h1 {
@@ -749,10 +750,44 @@ input[type="range"] {
   border-radius: 7px;
 }
 
-.question-position {
+.question-meta-row {
   position: absolute;
   right: 20px;
   bottom: 16px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.clear-answer-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  color: var(--muted);
+  border: 1px solid rgba(215, 191, 143, 0.16);
+  border-radius: 7px;
+  background: rgba(247, 237, 216, 0.035);
+  cursor: pointer;
+}
+
+.clear-answer-button:hover,
+.clear-answer-button:focus-visible {
+  color: var(--ink);
+  border-color: rgba(189, 115, 113, 0.48);
+  background: rgba(189, 115, 113, 0.1);
+}
+
+.clear-answer-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.question-position {
   color: var(--faint);
   font-family: Consolas, monospace;
 }
