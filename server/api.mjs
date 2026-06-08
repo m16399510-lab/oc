@@ -3,6 +3,19 @@ const DEFAULT_TEMPERATURE = 0.76;
 
 export const readJsonBody = (req) =>
   new Promise((resolve, reject) => {
+    if (req.body !== undefined) {
+      if (typeof req.body === "string") {
+        try {
+          resolve(req.body ? JSON.parse(req.body) : {});
+        } catch {
+          reject(new Error("请求体不是有效 JSON。"));
+        }
+        return;
+      }
+      resolve(req.body || {});
+      return;
+    }
+
     let raw = "";
     req.setEncoding("utf8");
     req.on("data", (chunk) => {
