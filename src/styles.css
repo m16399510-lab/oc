@@ -37,7 +37,8 @@ body {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
@@ -256,7 +257,8 @@ a {
 }
 
 input,
-textarea {
+textarea,
+select {
   width: 100%;
   color: var(--ink);
   border: 1px solid rgba(215, 191, 143, 0.22);
@@ -265,9 +267,19 @@ textarea {
   outline: none;
 }
 
-input {
+input,
+select {
   min-height: 40px;
   padding: 0 11px;
+}
+
+select {
+  cursor: pointer;
+}
+
+select option {
+  color: var(--ink);
+  background: var(--panel-solid);
 }
 
 textarea {
@@ -278,7 +290,8 @@ textarea {
 }
 
 input:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
   border-color: rgba(169, 215, 193, 0.7);
   box-shadow: 0 0 0 3px rgba(169, 215, 193, 0.1);
 }
@@ -452,33 +465,10 @@ input[type="range"] {
   gap: 10px;
 }
 
-.model-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  max-height: 150px;
-  overflow: auto;
-  padding: 10px;
-  border: 1px solid rgba(215, 191, 143, 0.14);
-  border-radius: 7px;
-  background: rgba(247, 237, 216, 0.035);
-}
-
-.model-list button {
-  min-height: 30px;
-  padding: 0 10px;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: rgba(247, 237, 216, 0.04);
-  cursor: pointer;
-}
-
-.model-list button.active,
-.model-list button:hover {
-  color: #07100c;
-  border-color: var(--accent-2);
-  background: var(--accent-2);
+.model-select {
+  color: var(--accent-2);
+  border-color: rgba(169, 215, 193, 0.32);
+  background-color: rgba(169, 215, 193, 0.08);
 }
 
 .primary-action,

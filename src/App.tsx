@@ -279,6 +279,7 @@ function SettingsPanel({
   const apiConfigured = settings.apiBaseUrl.trim().length > 0
     && settings.apiKey.trim().length > 0
     && settings.model.trim().length > 0;
+  const selectedFetchedModel = models.some((model) => model.id === draft.model) ? draft.model : "";
 
   return (
     <>
@@ -340,28 +341,25 @@ function SettingsPanel({
                 <span>模型</span>
                 <input
                   value={draft.model}
-                  list="api-model-options"
                   onChange={(event) => setDraft({ ...draft, model: event.target.value, temperature: 1 })}
                   placeholder="gpt-4o-mini"
                 />
-                <datalist id="api-model-options">
-                  {models.map((model) => <option key={model.id} value={model.id} />)}
-                </datalist>
+                {models.length > 0 && (
+                  <select
+                    className="model-select"
+                    value={selectedFetchedModel}
+                    onChange={(event) => {
+                      if (event.target.value) {
+                        setDraft({ ...draft, model: event.target.value, temperature: 1 });
+                      }
+                    }}
+                    aria-label="从已拉取模型中选择"
+                  >
+                    <option value="">从已拉取模型中选择</option>
+                    {models.map((model) => <option key={model.id} value={model.id}>{model.id}</option>)}
+                  </select>
+                )}
               </label>
-              {models.length > 0 && (
-                <div className="model-list" aria-label="已拉取模型列表">
-                  {models.slice(0, 12).map((model) => (
-                    <button
-                      key={model.id}
-                      type="button"
-                      className={draft.model === model.id ? "active" : ""}
-                      onClick={() => setDraft({ ...draft, model: model.id, temperature: 1 })}
-                    >
-                      {model.id}
-                    </button>
-                  ))}
-                </div>
-              )}
             </div>
 
             <footer className="api-panel-actions">
